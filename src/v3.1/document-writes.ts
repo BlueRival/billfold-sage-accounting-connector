@@ -164,6 +164,9 @@ const createIn =
       : lines;
   };
 
+const isVoid = ({ status: { id } }: Document): boolean =>
+  id === 'VOID' || id === 'DELETED';
+
 const isDraft = ({ status: { id } }: Document): boolean =>
   id === 'DRAFT' || id === 'PRO_FORMA';
 
@@ -350,7 +353,7 @@ const voidIn =
     if (isDraft(now.value.document)) {
       return refused('id', 'A draft is deleted, and not voided.');
     }
-    if (now.value.document.status.id === 'VOID') {
+    if (isVoid(now.value.document)) {
       return await role.get(ctx, id);
     }
     const gone = await deleteOf(role.place, VOID_REASON)(ctx, id);

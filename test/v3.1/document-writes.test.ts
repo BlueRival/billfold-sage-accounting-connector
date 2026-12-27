@@ -356,8 +356,8 @@ describe('the end of a document', () => {
     );
   });
 
-  it('that is void stays so', async () => {
-    const { http, sent } = mockHttp([stateOf('VOID'), stateOf('VOID')]);
+  it.each(['VOID', 'DELETED'])('stays so when it is %s', async status => {
+    const { http, sent } = mockHttp([stateOf(status), stateOf(status)]);
     expect((await invoices.void(callContext(http), id)).ok).toBe(true);
     expect(sent).toHaveLength(2);
   });

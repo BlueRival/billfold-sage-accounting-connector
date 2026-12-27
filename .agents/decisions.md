@@ -14,7 +14,8 @@ page of either to get it as text.
 - An item is `product:<id>`, `service:<id>` or `stock:<id>`. Its name is the description, and its price is the first one, without
   tax. A document is `invoice:<id>`, `bill:<id>` or `credit:<id>`, and a quick entry is `quick:<id>`.
 - Account types: `LINE_OF_CREDIT` is a current liability, `DEPRECIATION` and `OVERHEADS` are expenses, and `DIRECT_EXPENSES` is cost of
-  sales. An account outside the chart is archived. A code is read with at least four digits.
+  sales. An account outside the chart is archived. A code is read with at least four digits, and written in
+  the same form.
 - The fiscal year starts on the day after `year_end_date`.
 - A pro forma invoice is a draft.
 - A purchase is known by its reference, which is its number. The vendor's reference is its reference.
@@ -45,7 +46,7 @@ page of either to get it as text.
 12. Whether a change of a contact, an account or an item keeps the fields that it does not send. The definitions require none.
 13. Whether a change of a document keeps its number when it does not send one, and whether it keeps the amounts of the Construction
     Industry Scheme.
-14. Whether an empty text clears a field, and an address of empty texts an address.
+14. Whether an empty text clears a field, also `country_id`, and an address of empty texts an address.
 15. Whether a new sale without a due date gets the one of the contact's terms.
 16. Whether the amounts of a line that is written are checked against each other, and with what tolerance.
 17. The `$dataCode` for a number or a name in use, for a record in use and for a closed period. Until they are known, each is

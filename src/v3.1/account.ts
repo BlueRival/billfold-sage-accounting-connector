@@ -86,8 +86,13 @@ export const NEW_TYPES = Object.keys(NEW);
 const PLACE = { ...ACCOUNTS.source, root: 'ledger_account' };
 const get = getOf(ACCOUNTS);
 
-const isCode = (code = ''): boolean => /^[1-9][0-9]{0,7}$/.test(code);
-const NO_CODE = refused('code', 'A code is a number from 1 to 99999999.');
+// The form in which a code is read, so that one that is written reads back the same.
+const isCode = (code = ''): boolean =>
+  /^(?!0000$)(?:[0-9]{4}|[1-9][0-9]{4,7})$/.test(code);
+const NO_CODE = refused(
+  'code',
+  'A code has 4 to 8 digits, such as 0030. One with more than 4 does not start with 0.',
+);
 
 export const accounts = {
   ...readsOf(ACCOUNTS),

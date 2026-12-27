@@ -23,7 +23,7 @@ const account = one({
 const id = RemoteId.parse('d1');
 
 describe('an account', () => {
-  it.each([undefined, '0', '030', 'A1', '123456789'])(
+  it.each([undefined, '0000', '30', '030', '00030', 'A1', '123456789'])(
     'is not made or changed with the code %s',
     async code => {
       const { http, sent } = mockHttp([account]);
@@ -46,6 +46,15 @@ describe('an account', () => {
       expect(changed.ok).toBe(code === undefined);
     },
   );
+
+  it('is written with the code that is read', async () => {
+    const { http, sent } = mockHttp([MADE, account]);
+    const input = AccountUpdate.parse({ code: '0030' });
+    await accounts.update(callContext(http), id, input);
+    expect(requests(sent)[0]?.[1]).toEqual({
+      ledger_account: { nominal_code: 30 },
+    });
+  });
 
   it('leaves the chart when it is archived', async () => {
     const { http, sent } = mockHttp([MADE, account]);
@@ -92,6 +101,7 @@ describe('a contact', () => {
     city: '',
     region: '',
     postal_code: '',
+    country_id: '',
   };
   it.each([
     [
@@ -108,6 +118,11 @@ describe('a contact', () => {
     ],
     ['VENDOR', { addresses: [] }, { main_address: BLANK }],
     ['VENDOR', { email: '' }, { main_contact_person: { email: '' } }],
+    [
+      'VENDOR',
+      { phone: '' },
+      { main_contact_person: { telephone: '', mobile: '' } },
+    ],
   ])('%s with %o sends %o', async (type, changes, contact) => {
     const { http, sent } = mockHttp([party(type), MADE, party(type)]);
     const input = ContactUpdate.parse(changes);

@@ -116,7 +116,7 @@ type Addresses = NonNullable<ContactUpdate['addresses']>;
 
 const EMPTY = { line1: '', line2: '', city: '', region: '', postalCode: '' };
 
-/** The address of one kind. One that is not in the list of a change is emptied. */
+/** The address of one kind, with an empty text for each part that it does not have. */
 function addressTo(addresses: Addresses, kind: 'billing' | 'shipping'): Body {
   const found = addresses.find(one => one.kind === kind);
   const { line1, line2, city, region, postalCode } = { ...EMPTY, ...found };
@@ -126,7 +126,7 @@ function addressTo(addresses: Addresses, kind: 'billing' | 'shipping'): Body {
     city,
     region,
     postal_code: postalCode,
-    country_id: found?.countryCode,
+    country_id: found?.countryCode ?? '',
   });
 }
 
@@ -141,6 +141,10 @@ const newAddress = (
         ...addressTo(addresses, kind),
       }
     : undefined;
+
+/** The phone number of a change. The mobile number is read when there is no other, so it is cleared too. */
+const phoneTo = (phone?: string): Body =>
+  given({ telephone: phone, mobile: phone === '' ? '' : undefined });
 
 /** What a create and a change have in common. */
 const fieldsTo = (fields: ContactUpdate): Body =>
@@ -189,7 +193,7 @@ export const contacts = {
           addresses === undefined || now.value.isVendor
             ? undefined
             : addressTo(addresses, 'shipping'),
-        main_contact_person: group({ telephone: phone, email }),
+        main_contact_person: group({ ...phoneTo(phone), email }),
       }),
       get,
     });
