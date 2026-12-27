@@ -1,0 +1,113 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "create",
+  "input": {
+    "code": "BAKE",
+    "name": "Baking",
+    "type": "service",
+    "sales": {
+      "accountId": "acc-4000",
+      "taxRateId": "GB_STANDARD",
+      "unitPrice": "30.5"
+    },
+    "purchase": {
+      "unitPrice": "11",
+      "accountId": "acc-5000",
+      "taxRateId": "GB_STANDARD",
+      "description": "Bread, from the mill"
+    }
+  },
+  "request": {
+    "service": {
+      "description": "Baking",
+      "item_code": "BAKE",
+      "sales_ledger_account_id": "acc-4000",
+      "sales_tax_rate_id": "GB_STANDARD",
+      "purchase_ledger_account_id": "acc-5000",
+      "purchase_tax_rate_id": "GB_STANDARD",
+      "purchase_description": "Bread, from the mill",
+      "cost_price": "11",
+      "active": true,
+      "sales_rates": [
+        {
+          "service_rate_type_id": "pt1",
+          "rate": "30.5",
+          "rate_includes_tax": false
+        }
+      ]
+    }
+  },
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "$total": 1,
+        "$page": 1,
+        "$next": null,
+        "$back": null,
+        "$itemsPerPage": 100,
+        "$items": [
+          {
+            "id": "pt1"
+          }
+        ]
+      }
+    },
+    {
+      "status": 201,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "i2"
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "i2",
+      "created_at": "2026-01-02T09:30:00Z",
+      "updated_at": "2026-01-03T10:00:00Z",
+      "item_code": "BAKE",
+      "description": "Baking",
+      "sales_ledger_account": {
+        "id": "acc-4000",
+        "displayed_as": "acc-4000",
+        "$path": "/x/acc-4000"
+      },
+      "sales_tax_rate": {
+        "id": "GB_STANDARD",
+        "displayed_as": "GB_STANDARD",
+        "$path": "/x/GB_STANDARD"
+      },
+      "purchase_ledger_account": {
+        "id": "acc-5000",
+        "displayed_as": "acc-5000",
+        "$path": "/x/acc-5000"
+      },
+      "purchase_tax_rate": {
+        "id": "GB_STANDARD",
+        "displayed_as": "GB_STANDARD",
+        "$path": "/x/GB_STANDARD"
+      },
+      "purchase_description": "Bread, from the mill",
+      "cost_price": "11.0",
+      "sales_rates": [
+        {
+          "id": "r1",
+          "rate_name": "Rate",
+          "rate": "30.5",
+          "rate_includes_tax": false
+        }
+      ],
+      "active": true
+    }
+  }
+}

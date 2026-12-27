@@ -1,0 +1,27 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "list",
+  "complete": true,
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "$total": 1,
+      "$page": 1,
+      "$next": null,
+      "$back": null,
+      "$itemsPerPage": 100,
+      "$items": [
+        {
+          "id": "at1",
+          "created_at": "2026-01-02T09:30:00Z",
+          "updated_at": "2026-01-03T10:00:00Z",
+          "name": "Department",
+          "active_areas": ["SALES"]
+        }
+      ]
+    }
+  }
+}

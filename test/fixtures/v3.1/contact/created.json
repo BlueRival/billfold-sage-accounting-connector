@@ -1,0 +1,138 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "create",
+  "input": {
+    "name": "Alpine Cafe",
+    "email": "orders@alpine.test",
+    "phone": "0113 000 0000",
+    "taxNumber": "GB123456789",
+    "currency": "GBP",
+    "accountNumber": "ALP001",
+    "addresses": [
+      {
+        "kind": "billing",
+        "line1": "1 Mill Lane",
+        "line2": "Unit 2",
+        "city": "Leeds",
+        "region": "West Yorkshire",
+        "postalCode": "LS1 1AA",
+        "countryCode": "GB"
+      },
+      {
+        "kind": "shipping",
+        "line1": "2 Mill Lane",
+        "line2": "Unit 2",
+        "city": "Leeds",
+        "region": "West Yorkshire",
+        "postalCode": "LS1 1AA",
+        "countryCode": "GB"
+      }
+    ],
+    "isCustomer": true,
+    "isVendor": false
+  },
+  "request": {
+    "contact": {
+      "contact_type_ids": ["CUSTOMER"],
+      "name": "Alpine Cafe",
+      "reference": "ALP001",
+      "tax_number": "GB123456789",
+      "currency_id": "GBP",
+      "main_address": {
+        "address_type_id": "ACCOUNTS",
+        "address_line_1": "1 Mill Lane",
+        "address_line_2": "Unit 2",
+        "city": "Leeds",
+        "region": "West Yorkshire",
+        "postal_code": "LS1 1AA",
+        "country_id": "GB"
+      },
+      "delivery_address": {
+        "address_type_id": "DELIVERY",
+        "address_line_1": "2 Mill Lane",
+        "address_line_2": "Unit 2",
+        "city": "Leeds",
+        "region": "West Yorkshire",
+        "postal_code": "LS1 1AA",
+        "country_id": "GB"
+      },
+      "main_contact_person": {
+        "name": "Alpine Cafe",
+        "telephone": "0113 000 0000",
+        "email": "orders@alpine.test"
+      }
+    }
+  },
+  "before": [
+    {
+      "status": 201,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "c1"
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "c1",
+      "created_at": "2026-01-02T09:30:00Z",
+      "updated_at": "2026-01-03T10:00:00Z",
+      "name": "Alpine Cafe",
+      "reference": "ALP001",
+      "contact_types": [
+        {
+          "id": "CUSTOMER",
+          "displayed_as": "CUSTOMER",
+          "$path": "/x/CUSTOMER"
+        }
+      ],
+      "tax_number": "GB123456789",
+      "currency": {
+        "id": "GBP",
+        "displayed_as": "GBP",
+        "$path": "/x/GBP"
+      },
+      "email": null,
+      "is_active": true,
+      "main_address": {
+        "id": "a1",
+        "address_line_1": "1 Mill Lane",
+        "address_line_2": "Unit 2",
+        "city": "Leeds",
+        "region": "West Yorkshire",
+        "postal_code": "LS1 1AA",
+        "country": {
+          "id": "GB",
+          "displayed_as": "GB",
+          "$path": "/countries/GB"
+        }
+      },
+      "delivery_address": {
+        "id": "a2",
+        "address_line_1": "2 Mill Lane",
+        "address_line_2": "Unit 2",
+        "city": "Leeds",
+        "region": "West Yorkshire",
+        "postal_code": "LS1 1AA",
+        "country": {
+          "id": "GB",
+          "displayed_as": "GB",
+          "$path": "/countries/GB"
+        }
+      },
+      "main_contact_person": {
+        "id": "p1",
+        "name": "Main Contact",
+        "telephone": "0113 000 0000",
+        "mobile": "",
+        "email": "orders@alpine.test"
+      }
+    }
+  }
+}

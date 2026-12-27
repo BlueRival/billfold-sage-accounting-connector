@@ -1,0 +1,18 @@
+{
+  "source": "https://developer.sage.com/accounting/docs/v1.0.0/guides/learning/authenticating/authentication",
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "access_token": "access-2",
+      "scope": "full_access",
+      "token_type": "bearer",
+      "expires_in": 300,
+      "refresh_token": "refresh-2",
+      "refresh_token_expires_in": 2678400,
+      "requested_by_id": "user-1"
+    }
+  }
+}
