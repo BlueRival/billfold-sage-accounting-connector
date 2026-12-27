@@ -107,9 +107,10 @@ export const addressesAgain = (record: Whole): Body =>
     }),
   );
 
-/** The lines under this name. */
-export const linesAgain = (record: Whole, name: string): Body => ({
-  [name]: (Lines.safeParse(record[name]).data ?? []).map(line =>
-    lineAgain(line),
-  ),
-});
+/** The lines under this name, or nothing when they cannot be read. */
+export function linesAgain(record: Whole, name: string): Body | undefined {
+  const lines = Lines.safeParse(record[name]).data;
+  return lines === undefined
+    ? undefined
+    : { [name]: lines.map(line => lineAgain(line)) };
+}

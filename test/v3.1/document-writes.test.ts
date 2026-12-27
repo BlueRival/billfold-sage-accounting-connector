@@ -253,15 +253,8 @@ describe('a change of a document', () => {
     });
   });
 
-  it.each([
-    ['0.8', { currency_id: 'EUR', exchange_rate: '0.8' }],
-    [null, { currency_id: 'EUR' }],
-  ])('in another currency keeps the rate %s', async (rate, kept) => {
-    const now = document({
-      currency: { id: 'EUR' },
-      exchange_rate: rate,
-      invoice_lines: null,
-    });
+  it('in another currency keeps the rate', async () => {
+    const now = document({ currency: { id: 'EUR' }, exchange_rate: '0.8' });
     const { sent } = await update({ memo: 'New' }, [
       one(now),
       POUNDS,
@@ -271,11 +264,24 @@ describe('a change of a document', () => {
     expect(requests(sent)[2]?.[1]).toEqual({
       sales_invoice: {
         ...AGAIN,
-        invoice_lines: [],
-        ...kept,
+        currency_id: 'EUR',
+        exchange_rate: '0.8',
         notes: 'New',
       },
     });
+  });
+
+  // A rate that is left out counts as 1, and lines that are left out are gone.
+  it.each([
+    ['the rate', { currency: { id: 'EUR' }, exchange_rate: null }],
+    ['the lines', { invoice_lines: null }],
+  ])('is not sent when %s cannot be read', async (_name, fields) => {
+    const { found, sent } = await update({ memo: 'New' }, [
+      one(document(fields)),
+      POUNDS,
+    ]);
+    expect(codeOf(found)).toBe('response_invalid');
+    expect(sent.map(({ method }) => method)).not.toContain('PUT');
   });
 
   it('keeps a draft a draft, and then puts it in the books', async () => {

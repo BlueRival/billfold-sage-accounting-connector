@@ -215,11 +215,13 @@ async function rateAgain(
   if (!settings.ok) {
     return settings;
   }
-  return ok(
-    settings.value.base_currency.id === currency.id
-      ? {}
-      : given({ currency_id: currency.id, exchange_rate: rate ?? undefined }),
-  );
+  if (settings.value.base_currency.id === currency.id) {
+    return ok({});
+  }
+  // One that is left out counts as 1, which would change the amounts in the books.
+  return rate === undefined || rate === null
+    ? err(createError('response_invalid'))
+    : ok({ currency_id: currency.id, exchange_rate: rate });
 }
 
 // Shipping is read as a line, so new lines take its place.
@@ -227,6 +229,27 @@ const NO_SHIPPING = { shipping_net_amount: '0', shipping_tax_amount: '0' };
 
 interface Changed extends Now {
   readonly changes: InvoiceUpdate;
+}
+
+/** All that the document says now. One that cannot be read completely is not sent again. */
+async function asItIs<R>(
+  ctx: CallContext,
+  { place }: Role<R>,
+  { document, whole }: Now,
+): Promise<Result<Body>> {
+  const lines = linesAgain(whole, place.lines);
+  if (lines === undefined) {
+    return err(createError('response_invalid'));
+  }
+  const rate = await rateAgain(ctx, document);
+  return rate.ok
+    ? ok({
+        ...headAgain(whole),
+        ...lines,
+        ...rate.value,
+        ...(isDraft(document) ? { status_id: document.status.id } : {}),
+      })
+    : rate;
 }
 
 /** All that the document says after the change. */
@@ -240,17 +263,14 @@ async function wholeOf<R>(
   if (!lines.ok) {
     return lines;
   }
-  const rate = await rateAgain(ctx, document);
-  if (!rate.ok) {
-    return rate;
+  const now = await asItIs(ctx, role, { document, whole });
+  if (!now.ok) {
+    return now;
   }
   const isShipped = Number(document.shipping_net_amount ?? 0) !== 0;
   return ok({
-    ...headAgain(whole),
+    ...now.value,
     ...(changes.contactId === undefined ? addressesAgain(whole) : {}),
-    ...linesAgain(whole, role.place.lines),
-    ...rate.value,
-    ...(isDraft(document) ? { status_id: document.status.id } : {}),
     ...headTo({ currency, ...changes }, role.isSale),
     ...lines.value,
     ...(isShipped && changes.lines !== undefined ? NO_SHIPPING : {}),
