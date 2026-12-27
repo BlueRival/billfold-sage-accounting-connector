@@ -11,7 +11,7 @@
 
 This is the Sage Accounting connector for [Billfold](https://bluerival.com/oss/billfold), for businesses in the United Kingdom,
 Ireland and Canada. **It is in work, and it is not on npm yet.** It was written from Sage's published definitions and tested with
-mocked answers only. It is released once it has passed the client suite of Billfold on a real business. Billfold is not
+mocked answers only. It is released once a trial business has answered what the documentation leaves out. Billfold is not
 affiliated with or endorsed by Sage.
 
 - **One export:** the package gives you `sageAccounting`, which you pass to the functions of `@billfold/server`.
