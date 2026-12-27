@@ -1,0 +1,94 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "update",
+  "id": "product:i1",
+  "input": {
+    "status": "active",
+    "code": "BREAD",
+    "name": "Bread",
+    "sales": {
+      "accountId": "acc-4000",
+      "taxRateId": "GB_STANDARD"
+    },
+    "purchase": {
+      "unitPrice": "11",
+      "accountId": "acc-5000",
+      "taxRateId": "GB_STANDARD",
+      "description": "Bread, from the mill"
+    }
+  },
+  "request": {
+    "product": {
+      "description": "Bread",
+      "item_code": "BREAD",
+      "sales_ledger_account_id": "acc-4000",
+      "sales_tax_rate_id": "GB_STANDARD",
+      "purchase_ledger_account_id": "acc-5000",
+      "purchase_tax_rate_id": "GB_STANDARD",
+      "purchase_description": "Bread, from the mill",
+      "cost_price": "11",
+      "active": true
+    }
+  },
+  "before": [
+    {
+      "status": 201,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "i1"
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "i1",
+      "created_at": "2026-01-02T09:30:00Z",
+      "updated_at": "2026-01-03T10:00:00Z",
+      "item_code": "BREAD",
+      "description": "Bread",
+      "sales_ledger_account": {
+        "id": "acc-4000",
+        "displayed_as": "acc-4000",
+        "$path": "/x/acc-4000"
+      },
+      "sales_tax_rate": {
+        "id": "GB_STANDARD",
+        "displayed_as": "GB_STANDARD",
+        "$path": "/x/GB_STANDARD"
+      },
+      "purchase_ledger_account": {
+        "id": "acc-5000",
+        "displayed_as": "acc-5000",
+        "$path": "/x/acc-5000"
+      },
+      "purchase_tax_rate": {
+        "id": "GB_STANDARD",
+        "displayed_as": "GB_STANDARD",
+        "$path": "/x/GB_STANDARD"
+      },
+      "purchase_description": "Bread, from the mill",
+      "cost_price": "11.0",
+      "sales_prices": [
+        {
+          "id": "p1",
+          "price_name": "Sales Price",
+          "price": "17.0",
+          "price_includes_tax": false
+        },
+        {
+          "id": "p2",
+          "price_name": "Trade",
+          "price": "15.0",
+          "price_includes_tax": false
+        }
+      ],
+      "active": true
+    }
+  }
+}

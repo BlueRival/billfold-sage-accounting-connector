@@ -1,0 +1,107 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "delete",
+  "id": "credit:d1",
+  "request": "",
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "id": "d1",
+        "displayed_as": "d1",
+        "$path": "/sales_credit_notes/d1",
+        "created_at": "2026-01-02T09:30:00Z",
+        "updated_at": "2026-01-03T10:00:00Z",
+        "contact": {
+          "id": "c1",
+          "displayed_as": "c1",
+          "$path": "/contacts/c1"
+        },
+        "date": "2026-01-02",
+        "reference": "PO-7",
+        "notes": "January",
+        "status": {
+          "id": "DRAFT",
+          "displayed_as": "DRAFT",
+          "$path": "/x/DRAFT"
+        },
+        "net_amount": "90.0",
+        "tax_amount": "18.0",
+        "total_amount": "108.0",
+        "currency": {
+          "id": "GBP",
+          "displayed_as": "GBP",
+          "$path": "/x/GBP"
+        },
+        "exchange_rate": "1.0",
+        "inverse_exchange_rate": "1.0",
+        "base_currency_total_amount": "108.0",
+        "outstanding_amount": "50.0",
+        "main_address": {
+          "id": "a1",
+          "address_line_1": "1 Mill Lane",
+          "city": "Leeds",
+          "postal_code": "LS1 1AA",
+          "country": {
+            "id": "GB",
+            "displayed_as": "GB",
+            "$path": "/countries/GB"
+          }
+        },
+        "credit_note_lines": [
+          {
+            "id": "l1",
+            "description": "Bread",
+            "product": {
+              "id": "i1",
+              "displayed_as": "i1",
+              "$path": "/products/i1"
+            },
+            "service": null,
+            "ledger_account": {
+              "id": "acc-4000",
+              "displayed_as": "acc-4000",
+              "$path": "/ledger_accounts/acc-4000"
+            },
+            "trade_of_asset": false,
+            "quantity": "2.0",
+            "unit_price": "50.0",
+            "unit_price_includes_tax": false,
+            "discount_amount": "10.0",
+            "discount_percentage": "10.0",
+            "net_amount": "90.0",
+            "tax_rate": {
+              "id": "GB_STANDARD",
+              "displayed_as": "GB_STANDARD",
+              "$path": "/tax_rates/GB_STANDARD"
+            },
+            "tax_amount": "18.0",
+            "total_amount": "108.0",
+            "eu_goods_services_type": null,
+            "analysis_type_categories": [
+              {
+                "id": "ac1",
+                "displayed_as": "Bakery",
+                "$path": "/analysis_type_categories/ac1",
+                "analysis_type": {
+                  "id": "at1",
+                  "displayed_as": "at1",
+                  "$path": "/analysis_types/at1"
+                }
+              }
+            ]
+          }
+        ],
+        "credit_note_number": "S-1"
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": ""
+  }
+}

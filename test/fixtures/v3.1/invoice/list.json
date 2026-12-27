@@ -1,0 +1,83 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "list",
+  "input": {
+    "cursor": "eyJjb25uZWN0b3JJZCI6InNhZ2UtYWNjb3VudGluZyIsImFkYXB0ZXJJZCI6InYzLjEiLCJjdXJzb3IiOiJleUoySWpveExDSndZWEowSWpveExDSndZV2RsSWpveExDSnphWHBsSWpveE1EQjkifQ"
+  },
+  "complete": true,
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "$total": 1,
+      "$page": 1,
+      "$next": null,
+      "$back": null,
+      "$itemsPerPage": 100,
+      "$items": [
+        {
+          "id": "q1",
+          "displayed_as": "d1",
+          "$path": "/sales_invoices/d1",
+          "created_at": "2026-01-02T09:30:00Z",
+          "updated_at": "2026-01-03T10:00:00Z",
+          "contact": {
+            "id": "c1",
+            "displayed_as": "c1",
+            "$path": "/contacts/c1"
+          },
+          "date": "2026-01-02",
+          "reference": "PO-7",
+          "status": {
+            "id": "UNPAID",
+            "displayed_as": "UNPAID",
+            "$path": "/x/UNPAID"
+          },
+          "net_amount": "90.0",
+          "tax_amount": "18.0",
+          "total_amount": "108.0",
+          "currency": {
+            "id": "GBP",
+            "displayed_as": "GBP",
+            "$path": "/x/GBP"
+          },
+          "exchange_rate": "1.0",
+          "inverse_exchange_rate": "1.0",
+          "base_currency_total_amount": "108.0",
+          "outstanding_amount": "108.0",
+          "due_date": "2026-02-01",
+          "quick_entry_type": {
+            "id": "INVOICE",
+            "displayed_as": "INVOICE",
+            "$path": "/x/INVOICE"
+          },
+          "details": "Opening balance",
+          "ledger_account": {
+            "id": "acc-4000",
+            "displayed_as": "acc-4000",
+            "$path": "/x/acc-4000"
+          },
+          "tax_rate": {
+            "id": "GB_STANDARD",
+            "displayed_as": "GB_STANDARD",
+            "$path": "/x/GB_STANDARD"
+          },
+          "analysis_type_categories": [
+            {
+              "id": "ac1",
+              "displayed_as": "Bakery",
+              "$path": "/analysis_type_categories/ac1",
+              "analysis_type": {
+                "id": "at1",
+                "displayed_as": "at1",
+                "$path": "/analysis_types/at1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

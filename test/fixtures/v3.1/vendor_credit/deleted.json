@@ -1,0 +1,11 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "delete",
+  "id": "credit:d1",
+  "request": "",
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": ""
+  }
+}

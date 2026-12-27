@@ -1,0 +1,68 @@
+{
+  "source": "https://developer.sage.com/accounting/apis/sagebusinesscloudaccounting/3.1.0/accounting/groups/",
+  "operation": "list",
+  "input": {
+    "from": "2026-01-01",
+    "to": "2026-01-31"
+  },
+  "complete": true,
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "base_currency": {
+          "id": "GBP",
+          "displayed_as": "GBP",
+          "$path": "/x/GBP"
+        },
+        "year_end_date": "2026-03-31"
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "$total": 1,
+      "$page": 1,
+      "$next": null,
+      "$back": null,
+      "$itemsPerPage": 100,
+      "$items": [
+        {
+          "id": "e1",
+          "date": "2026-01-02",
+          "debit": "0.0",
+          "credit": "90.0",
+          "ledger_account": {
+            "id": "acc-4000",
+            "displayed_as": "acc-4000",
+            "$path": "/x/acc-4000"
+          },
+          "contact": {
+            "id": "c1",
+            "displayed_as": "c1",
+            "$path": "/x/c1"
+          },
+          "description": "Bread",
+          "deleted": false,
+          "transaction": {
+            "id": "t1",
+            "displayed_as": "t1",
+            "$path": "/x/t1",
+            "transaction_type": {
+              "id": "SALES_INVOICE",
+              "displayed_as": "SALES_INVOICE",
+              "$path": "/x/SALES_INVOICE"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
