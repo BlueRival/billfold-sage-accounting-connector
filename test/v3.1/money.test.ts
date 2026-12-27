@@ -78,7 +78,12 @@ describe('a payment', () => {
         { documentType: 'invoice', documentId: 'invoice:d1', amount: 5000 },
         { documentType: 'credit_note', documentId: 'credit:d1', amount: 1000 },
         { documentType: 'credit_note', documentId: 'quick:d1', amount: 500 },
-        { documentType: 'invoice', documentId: 'invoice:d2', amount: 1500 },
+        {
+          documentType: 'invoice',
+          documentId: 'invoice:d2',
+          amount: 1500,
+          date: '2026-01-20',
+        },
       ],
     });
   });

@@ -82,6 +82,7 @@ const paidLater = (
       documentType: document,
       documentId: use.documentId,
       amount: use.amount,
+      date: use.date,
     }));
 
 /** The fields of the unified payment. */

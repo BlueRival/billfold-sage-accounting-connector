@@ -51,8 +51,31 @@
         "payment_on_account": {
           "id": "poa1",
           "total_amount": "10.0",
-          "outstanding_amount": "10.0"
+          "outstanding_amount": "4.0"
         }
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "$total": 1,
+        "$page": 1,
+        "$next": null,
+        "$back": null,
+        "$itemsPerPage": 100,
+        "$items": [
+          {
+            "id": "b1",
+            "ledger_account": {
+              "id": "acc-1200",
+              "displayed_as": "acc-1200",
+              "$path": "/x/acc-1200"
+            }
+          }
+        ]
       }
     }
   ],
@@ -69,12 +92,26 @@
       "$itemsPerPage": 100,
       "$items": [
         {
-          "id": "b1",
-          "ledger_account": {
-            "id": "acc-1200",
-            "displayed_as": "acc-1200",
-            "$path": "/x/acc-1200"
-          }
+          "id": "al1",
+          "date": "2026-01-25",
+          "allocated_artefacts": [
+            {
+              "artefact": {
+                "id": "d2",
+                "displayed_as": "d2",
+                "$path": "/sales_invoices/d2"
+              },
+              "amount": "6.0"
+            },
+            {
+              "artefact": {
+                "id": "poa1",
+                "displayed_as": "poa1",
+                "$path": "/contact_payments_on_account/poa1"
+              },
+              "amount": "-6.0"
+            }
+          ]
         }
       ]
     }

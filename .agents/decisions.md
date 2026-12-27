@@ -57,3 +57,5 @@ page of either to get it as text.
     `rejected` with the reason `other`.
 18. The status of a payment that was deleted, and whether a deleted journal is still found by its id.
 19. Whether the first type of price can always be used for the price of a new item.
+20. Whether anything lowers the balance of a document without a payment, a credit or a refund. The aged reports of past days need
+    every change (issue 15). Core checks each balance against them and refuses the report when one does not add up.
