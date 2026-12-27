@@ -210,7 +210,7 @@ export const TAX_RATE = {
   ...READS,
   fields: readOnly(
     ['id', 'status', 'name', 'ratePercent', 'createdAt', 'updatedAt'],
-    ['version', 'code', 'appliesTo'],
+    ['version', 'code', 'appliesTo', 'reportedLikeId'],
   ),
 } as const;
 
@@ -354,8 +354,8 @@ const PAID_FIELDS = readOnly(
   ['version', 'memo'],
 );
 
-/** A payment does not change once it is made. */
-const paidFor = (document: 'invoice' | 'bill') =>
+/** A payment or a refund does not change once it is made. */
+const paidFor = (documents: readonly string[]) =>
   ({
     ...READS,
     ...KEYED,
@@ -367,14 +367,16 @@ const paidFor = (document: 'invoice' | 'bill') =>
       ['accountId', ON_CREATE],
       ['reference', { update: 'unsupported', ...text(25) }],
       ['allocations', ON_CREATE],
-      ['allocations.documentType', { ...ON_CREATE, values: [document] }],
+      ['allocations.documentType', { ...ON_CREATE, values: documents }],
       ['allocations.documentId', ON_CREATE],
       ['allocations.amount', ON_CREATE],
     ]),
   }) as const;
 
-export const PAYMENT = paidFor('invoice');
-export const BILL_PAYMENT = paidFor('bill');
+export const PAYMENT = paidFor(['invoice']);
+export const BILL_PAYMENT = paidFor(['bill']);
+export const REFUND = paidFor(['credit_note', 'payment']);
+export const VENDOR_REFUND = paidFor(['vendor_credit', 'bill_payment']);
 
 export const JOURNAL_ENTRY = {
   ...READS,

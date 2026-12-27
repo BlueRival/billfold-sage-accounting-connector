@@ -22,6 +22,10 @@ page of either to get it as text.
 - Shipping is read as a line without an id. New lines take its place.
 - What a credit or a payment on account was used for comes from the allocations of the contact. An allocation does not say which
   credit pays which document, so they are matched in order.
+- A refund is a contact payment of its own type. It names a payment by the id of its payment on account, so the payments of the
+  contact are read to know which one it is. What a refund does not explain is its `unallocated`.
+- Tax rates are not written: the definition says "US only" at the create and at the change, and version 3.1 has only Canada, Ireland and
+  the United Kingdom.
 - The exchange rate that is read is the one that turns the total into the total in the home currency.
 - A change of a document sends the whole document again, as the guide on line items asks. The number is left out.
 - Ledger entries that are deleted are left out. A ledger line has the source that its transaction says, else `other`.
@@ -40,7 +44,7 @@ page of either to get it as text.
 6. Which way around `exchange_rate` is, in documents and in payments.
 7. Whether a ledger entry says the type of its transaction.
 8. Whether a deleted ledger entry has another entry against it, and whether `from_date` and `to_date` belong to the period.
-9. The `$path` of a quick entry, of an opening balance and of a payment on account in an allocation.
+9. The `$path` of a quick entry, of an opening balance and of a payment on account in an allocation and in a refund.
 10. Whether a purchase can be a draft. The definition has `status_id` and `release`, and the guide says that only a sale can.
 11. How a credit is given in a new payment.
 12. Whether a change of a contact, an account or an item keeps the fields that it does not send. The definitions require none.

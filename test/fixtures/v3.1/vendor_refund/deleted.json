@@ -1,0 +1,11 @@
+{
+  "source": "https://developer.sage.com/accounting/docs/v1.0.0/guides/learning/key-concepts/payments-and-receipts",
+  "operation": "delete",
+  "id": "r1",
+  "request": "",
+  "response": {
+    "status": 200,
+    "headers": {},
+    "body": ""
+  }
+}

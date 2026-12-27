@@ -1,0 +1,147 @@
+{
+  "source": "https://developer.sage.com/accounting/docs/v1.0.0/guides/learning/key-concepts/payments-and-receipts",
+  "operation": "list",
+  "complete": true,
+  "before": [
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "$total": 1,
+        "$page": 1,
+        "$next": null,
+        "$back": null,
+        "$itemsPerPage": 100,
+        "$items": [
+          {
+            "id": "r1",
+            "created_at": "2026-01-02T09:30:00Z",
+            "updated_at": "2026-01-03T10:00:00Z",
+            "contact": {
+              "id": "c1",
+              "displayed_as": "c1",
+              "$path": "/x/c1"
+            },
+            "bank_account": {
+              "id": "b1",
+              "displayed_as": "b1",
+              "$path": "/x/b1"
+            },
+            "date": "2026-01-20",
+            "total_amount": "60.0",
+            "base_currency_total_amount": "60.0",
+            "currency": {
+              "id": "GBP",
+              "displayed_as": "GBP",
+              "$path": "/x/GBP"
+            },
+            "exchange_rate": "1.0",
+            "reference": "R-7",
+            "transaction_type": {
+              "id": "VENDOR_REFUND",
+              "displayed_as": "VENDOR_REFUND",
+              "$path": "/x/VENDOR_REFUND"
+            },
+            "allocated_artefacts": [
+              {
+                "id": "x-d3",
+                "artefact": {
+                  "id": "d3",
+                  "displayed_as": "d3",
+                  "$path": "/purchase_credit_notes/d3"
+                },
+                "amount": "50.0"
+              },
+              {
+                "id": "x-poa1",
+                "artefact": {
+                  "id": "poa1",
+                  "displayed_as": "poa1",
+                  "$path": "/contact_payments_on_account/poa1"
+                },
+                "amount": "10.0"
+              }
+            ],
+            "payment_on_account": null
+          }
+        ]
+      }
+    },
+    {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json"
+      },
+      "body": {
+        "$total": 1,
+        "$page": 1,
+        "$next": null,
+        "$back": null,
+        "$itemsPerPage": 100,
+        "$items": [
+          {
+            "id": "b1",
+            "ledger_account": {
+              "id": "acc-1200",
+              "displayed_as": "acc-1200",
+              "$path": "/x/acc-1200"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "$total": 1,
+      "$page": 1,
+      "$next": null,
+      "$back": null,
+      "$itemsPerPage": 100,
+      "$items": [
+        {
+          "id": "p1",
+          "created_at": "2026-01-02T09:30:00Z",
+          "updated_at": "2026-01-03T10:00:00Z",
+          "contact": {
+            "id": "c1",
+            "displayed_as": "c1",
+            "$path": "/x/c1"
+          },
+          "bank_account": {
+            "id": "b1",
+            "displayed_as": "b1",
+            "$path": "/x/b1"
+          },
+          "date": "2026-01-20",
+          "total_amount": "10.0",
+          "base_currency_total_amount": "10.0",
+          "currency": {
+            "id": "GBP",
+            "displayed_as": "GBP",
+            "$path": "/x/GBP"
+          },
+          "exchange_rate": "1.0",
+          "reference": "1567",
+          "transaction_type": {
+            "id": "VENDOR_PAYMENT",
+            "displayed_as": "VENDOR_PAYMENT",
+            "$path": "/x/VENDOR_PAYMENT"
+          },
+          "allocated_artefacts": [],
+          "payment_on_account": {
+            "id": "poa1",
+            "total_amount": "10.0",
+            "outstanding_amount": "10.0"
+          }
+        }
+      ]
+    }
+  }
+}

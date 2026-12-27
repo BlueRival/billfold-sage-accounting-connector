@@ -72,6 +72,10 @@ Sage allows an app 150 calls at once and 1,296,000 a day, over all its users. Bi
   paid can be neither before its payments are deleted.
 - A payment and a journal do not change once they are made. A payment is for invoices or bills. What it has more than them is
   kept on account. It does not use credits.
+- A refund pays back credits and payments, for its whole amount, and does not change once it is made. Sage refuses to pay back a
+  payment that is used for a document: delete that payment first.
+- Tax rates are only read. Sage lets an app write them only for businesses in the United States, which this version of its API does
+  not have.
 - A change of a document sends the whole document again. A document with amounts of the Construction Industry Scheme or of
   withholding tax is not changed, since they could be lost.
 - The discount of a line is written as an amount that is less than the quantity at the price, and only a sale has one. The line
@@ -83,7 +87,7 @@ Sage allows an app 150 calls at once and 1,296,000 a day, over all its users. Bi
 - A contact is a customer or a vendor. Only a customer has a delivery address.
 - A ledger line does not name the record that made it, and has no tracking.
 - The reports are computed from the ledger entries and the documents, on the accrual basis.
-- The Start edition of Sage Accounting has no payments on account and no purchase documents to write.
+- The Start edition of Sage Accounting has no payments on account, no refunds and no purchase documents to write.
 
 ## Contribute
 

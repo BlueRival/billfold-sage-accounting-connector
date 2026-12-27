@@ -13,6 +13,8 @@ import type {
   BillPaymentCreate,
   CreateOptions,
   PaymentCreate,
+  RefundCreate,
+  VendorRefundCreate,
 } from '@billfold/server';
 import { createError, err, ok } from '@billfold/server/connector';
 import type {
@@ -33,8 +35,11 @@ import type { Get, Target } from './reads';
 import { allocationsOf } from './use';
 import { createOne, currencyRefused, deleteOf } from './writes';
 
-const PaidOne = Paid.extend({ transaction_type: z.object({ id: z.string() }) });
-type PaidOne = z.infer<typeof PaidOne>;
+/** A record of this path, with its type. */
+export const PaidOne = Paid.extend({
+  transaction_type: z.object({ id: z.string() }),
+});
+export type PaidOne = z.infer<typeof PaidOne>;
 
 /** Whether a part of the payment on account was used. */
 const isUsed = ({ payment_on_account: rest }: Paid): boolean =>
@@ -109,7 +114,7 @@ const PLACE = {
 };
 
 /** The id of the bank account that has the ledger account. */
-async function bankOf(
+export async function bankOf(
   ctx: CallContext,
   accountId?: string,
 ): Promise<Result<string>> {
@@ -130,7 +135,20 @@ async function bankOf(
 
 type Input = PaymentCreate | BillPaymentCreate;
 
-const bodyOf = (input: Input, type: string, bank: string): Body =>
+/** What the API has other names for than the caller. */
+interface Names {
+  readonly type: string;
+  /** The id of the bank account. */
+  readonly bank: string;
+  /** The id of what each allocation is for. */
+  readonly artefacts: readonly string[];
+}
+
+/** The body of a new payment or refund. */
+export const paidBody = (
+  input: Input | RefundCreate | VendorRefundCreate,
+  { type, bank, artefacts }: Names,
+): Body =>
   given({
     transaction_type_id: type,
     contact_id: input.contactId,
@@ -138,10 +156,12 @@ const bodyOf = (input: Input, type: string, bank: string): Body =>
     date: input.date,
     total_amount: amountText(input.amount, input.currency),
     reference: input.reference,
-    allocated_artefacts: input.allocations.map(({ documentId, amount }) => ({
-      artefact_id: idIn(documentId),
-      amount: amountText(amount, input.currency),
-    })),
+    allocated_artefacts: input.allocations.map(
+      ({ documentId, amount }, index) => ({
+        artefact_id: artefacts[index] ?? idIn(documentId),
+        amount: amountText(amount, input.currency),
+      }),
+    ),
   });
 
 const createIn =
@@ -158,7 +178,11 @@ const createIn =
     const bank = await bankOf(ctx, input.accountId);
     return bank.ok
       ? await createOne(ctx, PLACE, {
-          body: bodyOf(input, type, bank.value),
+          body: paidBody(input, {
+            type,
+            bank: bank.value,
+            artefacts: input.allocations.map(one => idIn(one.documentId)),
+          }),
           get,
           options,
         })
